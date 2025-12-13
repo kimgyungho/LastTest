@@ -350,6 +350,12 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void GoTitle()
+    {
+        Time.timeScale = 1f; // 게임 시간 정상화
+        SceneManager.LoadScene("TitleScene");
+    }
+
     /// <summary>
     /// 게임 종료 (버튼 클릭 시)
     /// - 빌드된 게임에서만 작동

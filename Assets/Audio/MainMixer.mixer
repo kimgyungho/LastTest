@@ -6,7 +6,7 @@ AudioMixerSnapshotController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Menu
+  m_Name: Menu(LowHealth)
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 539d13f30ca6d40458aa76c0d70d79ee
   m_FloatValues:

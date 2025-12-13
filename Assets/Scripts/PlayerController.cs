@@ -54,8 +54,8 @@ public class PlayerController : MonoBehaviour
     public float shockwaveForce = 500f;
 
     [Header("=== 파티클 시스템 (Particle System) ===")]
-    [Tooltip("총구 화염 파티클 (Muzzle Flash)")]
-    public ParticleSystem muzzleFlash;
+    [Tooltip("총구 화염 파티클 Prefab (Muzzle Flash)")]
+    public GameObject muzzleFlashPrefab;
 
     [Header("=== 오디오 설정 (Audio Settings) ===")]
     [Tooltip("총소리 AudioClip")]
@@ -85,9 +85,7 @@ public class PlayerController : MonoBehaviour
         if (shockwaveVFX == null) 
             shockwaveVFX = GetComponentInChildren<VisualEffect>();
         
-        // Muzzle Flash 파티클 자동 할당
-        if (muzzleFlash == null)
-            muzzleFlash = GetComponentInChildren<ParticleSystem>();
+        // Muzzle Flash는 Prefab이므로 자동 할당 제거
 
         // FirePoint가 없으면 플레이어 위치 사용
         if (firePoint == null)
@@ -206,10 +204,11 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger(shootTriggerParam);
         }
 
-        // Muzzle Flash 파티클 재생
-        if (muzzleFlash != null)
+        // Muzzle Flash 파티클 생성 및 재생
+        if (muzzleFlashPrefab != null)
         {
-            muzzleFlash.Play();
+            GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
+            Destroy(flash, 1f); // 1초 후 자동 제거
         }
 
         // 3D 사운드 재생 with Pitch 변조
